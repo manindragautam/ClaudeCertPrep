@@ -301,20 +301,30 @@ msg = client.messages.create(
           },
         ],
         codeExample: {
-          title: 'Deterministic PreToolUse Hook Concept in Python',
+          title: 'Deterministic PreToolUse Hook in Python (claude_agent_sdk)',
           language: 'python',
-          code: `BLOCKED_PREFIXES = ("rm -rf", "DROP TABLE", "git push --force")
+          code: `from claude_agent_sdk import ClaudeAgentOptions, HookMatcher
 
-def pre_tool_use_hook(tool_name: str, tool_input: dict) -> dict:
-    """Deterministic guardrail executed outside the model."""
-    if tool_name == "run_bash":
-        cmd = tool_input.get("command", "").strip()
-        if any(bad in cmd for bad in BLOCKED_PREFIXES):
-            return {
-                "allow": False,
-                "reason": f"Blocked destructive command by policy hook: {cmd}",
+BLOCKED_PREFIXES = ("rm -rf", "DROP TABLE", "git push --force")
+
+async def guard_bash(input_data, tool_use_id, context):
+    """Deterministic guardrail executed outside model probabilities."""
+    cmd = input_data.get("tool_input", {}).get("command", "").strip()
+    if any(bad in cmd for bad in BLOCKED_PREFIXES):
+        return {
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "deny",
+                "permissionDecisionReason": f"Blocked destructive command: {cmd}",
             }
-    return {"allow": True}`,
+        }
+    return {}
+
+options = ClaudeAgentOptions(
+    allowed_tools=["Read", "Grep", "Bash"],
+    max_turns=15,
+    hooks={"PreToolUse": [HookMatcher(matcher="Bash", hooks=[guard_bash])]},
+)`,
         },
         examTrap: {
           en: 'Exam Trap: If a question asks how to guarantee an agent NEVER calls delete_user or accesses /etc/passwd, the answer is a deterministic PreToolUse hook / code-level permission check—NOT stronger wording in the system prompt.',
@@ -379,7 +389,7 @@ def pre_tool_use_hook(tool_name: str, tool_input: dict) -> dict:
           },
         ],
         codeExample: {
-          title: 'Structured Output / Tool Schema + Pydantic in Python',
+          title: 'Structured Outputs with Pydantic (messages.parse & output_config)',
           language: 'python',
           code: `from pydantic import BaseModel
 import anthropic
@@ -390,18 +400,25 @@ class TicketExtraction(BaseModel):
     requires_refund: bool
 
 client = anthropic.Anthropic()
-resp = client.messages.create(
+
+# Option 1: High-level SDK helper (constrained decoding via Pydantic)
+parsed_msg = client.messages.parse(
     model="claude-sonnet-4-5-20250929",
     max_tokens=512,
-    tools=[{
-        "name": "record_ticket",
-        "description": "Record structured ticket classification",
-        "input_schema": TicketExtraction.model_json_schema(),
-    }],
-    tool_choice={"type": "tool", "name": "record_ticket"},
     messages=[{"role": "user", "content": "Order #99 arrived damaged, want refund."}],
+    output_format=TicketExtraction,
 )
-parsed = TicketExtraction(**resp.content[0].input)`,
+ticket = parsed_msg.parsed_output
+
+# Option 2: Low-level API payload with raw JSON schema
+raw_resp = client.messages.create(
+    model="claude-sonnet-4-5-20250929",
+    max_tokens=512,
+    messages=[{"role": "user", "content": "Order #99 arrived damaged, want refund."}],
+    output_config={
+        "format": {"type": "json_schema", "schema": TicketExtraction.model_json_schema()}
+    },
+)`,
         },
       },
       {
