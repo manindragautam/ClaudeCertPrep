@@ -13,8 +13,8 @@ export const domainsPart1: Domain[] = [
         'Anthropic Python SDK ke core mechanics: Messages API, stop_reason handle karna, streaming, Message Batches API, multimodal inputs (images/PDFs), aur production mein rate-limit/retry resilience.',
     },
     academyCourses: [
-      { label: 'Claude Platform 101', url: 'https://academy.claude.com/courses' },
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
+      { label: 'Claude Platform 101', url: 'https://academy.claude.com/courses/claude-platform-101' },
+      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses/building-with-the-claude-api' },
     ],
     keySkills: [
       {
@@ -204,6 +204,28 @@ msg = client.messages.create(
 )`,
         },
       },
+      {
+        id: 'apps-files-and-runtimes',
+        title: {
+          en: '4. Files API, Citations & Deployment Runtimes (1P vs. Bedrock / Vertex)',
+          hinglish: '4. Files API, Citations aur Deployment Runtimes (1P vs. Bedrock / Vertex)',
+        },
+        explanation: {
+          en: 'The Dec 7 Exam Guide covers multi-format ingestion via the Files API (upload a file once, get a file_id, and reference it repeatedly across turns or Code Execution without re-uploading base64 every turn), Citations (grounded span citations back to source documents), and choosing between Anthropic First-Party API, Amazon Bedrock, and Google Cloud Vertex AI based on enterprise compliance, IAM, regional residency, and feature availability.',
+          hinglish:
+            'Dec 7 Exam Guide mein Files API (ek baar file upload karke file_id ko baar-baar turns ya Code Execution mein reuse karna), Citations (source docs ke exact references), aur First-Party API vs. Amazon Bedrock vs. Google Vertex AI ke beech compliance/IAM/latency trade-offs cover hote hain.',
+        },
+        keyPoints: [
+          {
+            en: 'Files API avoids resending multi-megabyte PDFs or datasets on every turn and integrates with the code_execution tool.',
+            hinglish: 'Files API se bade PDFs/CSVs har turn par base64 mein dobara nahi bhejne padte.',
+          },
+          {
+            en: 'Choose Bedrock or Vertex AI when enterprise VPC/IAM, billing consolidation, or cloud-region compliance mandates it; use 1P API for fastest access to newest features.',
+            hinglish: 'Enterprise IAM/VPC compliance ho toh Bedrock/Vertex AI, aur newest features sabse pehle chahiye toh First-Party Anthropic API best hai.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -218,8 +240,9 @@ msg = client.messages.create(
         'Fixed workflows vs. autonomous agents ka decision, Claude Agent SDK, deterministic PreToolUse/PostToolUse hooks, subagents ka isolated context, aur agent loops debug karna.',
     },
     academyCourses: [
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
-      { label: 'Claude Agent SDK Patterns', url: 'https://academy.claude.com/courses' },
+      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses/building-with-the-claude-api' },
+      { label: 'Introduction to Subagents', url: 'https://academy.claude.com/courses/introduction-to-subagents' },
+      { label: 'Claude Managed Agents', url: 'https://academy.claude.com/tutorials/what-is-claude-managed-agents' },
     ],
     keySkills: [
       {
@@ -331,6 +354,24 @@ options = ClaudeAgentOptions(
           hinglish: 'Exam Trap: Agar question pooche ki "guarantee kaise karein ki agent kabhi delete_user na chalaye?", toh answer hamesha deterministic PreToolUse hook / code check hoga—system prompt mein "NEVER" likhna nahi!',
         },
       },
+      {
+        id: 'agents-managed-runtime',
+        title: {
+          en: '3. Self-Hosted Harness vs. Claude Managed Agents',
+          hinglish: '3. Self-Hosted Harness vs. Claude Managed Agents',
+        },
+        explanation: {
+          en: 'You can run agents either with a self-hosted harness (Claude Agent SDK or manual Messages API loop on your servers) or using Claude Managed Agents (Anthropic-hosted sandboxed runtime + event stream). Use Managed Agents when you want zero-ops sandboxed execution, built-in state/event streaming, and isolated environments; choose a self-hosted harness when you need custom in-process VPC database access or bespoke loop orchestration.',
+          hinglish:
+            'Agents ko ya toh aap apne server par self-hosted harness (Claude Agent SDK / manual loop) se chala sakte hain, ya Claude Managed Agents (Anthropic-hosted sandboxed runtime + event stream) se. Zero-ops sandboxed execution chahiye toh Managed Agents, aur agar custom VPC/in-process control chahiye toh self-hosted Agent SDK chunein.',
+        },
+        keyPoints: [
+          {
+            en: 'Persistent agent memory vs. session memory: keep durable facts in scoped memory stores, not bloated raw chat logs.',
+            hinglish: 'Long-term memory ko structured/scoped store mein rakhein, poore raw chat logs mein nahi.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -345,8 +386,7 @@ options = ClaudeAgentOptions(
         'XML tags aur few-shot examples ke saath structured prompts, guaranteed JSON structured outputs, Prompt Caching ke rules, aur long-context management.',
     },
     academyCourses: [
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
-      { label: 'Prompt Engineering Interactive Tutorial', url: 'https://academy.claude.com/courses' },
+      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses/building-with-the-claude-api' },
     ],
     keySkills: [
       {
@@ -471,6 +511,18 @@ print("Cache read tokens:", response.usage.cache_read_input_tokens)`,
           hinglish: 'Exam Trap: Agar system prompt ke start mein current timestamp daal diya, toh har request par prefix badal jayega aur cache_read_input_tokens hamesha 0 rahega!',
         },
       },
+      {
+        id: 'prompt-rag-grounding',
+        title: {
+          en: '3. Full-Context vs. RAG Trade-Offs, Hybrid Search & Defensive Parsing',
+          hinglish: '3. Full-Context vs. RAG Trade-Offs, Hybrid Search aur Defensive Parsing',
+        },
+        explanation: {
+          en: 'When corpus size fits comfortably in the context window and changes rarely (e.g., one 40-page handbook), full-context + Prompt Caching beats complex RAG. When corpora span thousands of live documents, use Hybrid RAG (BM25 lexical search + vector embeddings) for exact keyword + semantic recall. Always ground answers with citations ("say Not found when absent") and pair strict schemas with defensive fallback parsing if legacy callers ever return free text.',
+          hinglish:
+            'Jab documents chhote hon (jaise ek 40-page handbook), tab complex RAG ke bajaye Full-Context + Prompt Caching simpler aur zyada accurate hota hai. Jab corpus thousands of live docs ka ho, tab Hybrid RAG (BM25 keyword + semantic embeddings) use karein, exact citations maangein, aur defensive parsing fallback zaroor rakhein.',
+        },
+      },
     ],
   },
   {
@@ -485,8 +537,8 @@ print("Cache read tokens:", response.usage.cache_read_input_tokens)`,
         'Opus, Sonnet aur Haiku mein sahi selection, production mein model version pinning, Extended Thinking ke trade-offs, aur cost/latency optimization.',
     },
     academyCourses: [
-      { label: 'Claude Platform 101', url: 'https://academy.claude.com/courses' },
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
+      { label: 'Claude Platform 101', url: 'https://academy.claude.com/courses/claude-platform-101' },
+      { label: 'Choosing the Right Model', url: 'https://academy.claude.com/tutorials/choosing-the-right-claude-model' },
     ],
     keySkills: [
       {
@@ -568,6 +620,18 @@ for block in response.content:
         examTrap: {
           en: 'Exam Trap: Combining Extended Thinking + custom temperature (e.g., temperature=0.2) or setting budget_tokens >= max_tokens raises an API 400 InvalidRequestError.',
           hinglish: 'Exam Trap: Extended Thinking ke saath custom temperature (jaise temperature=0.2) ya budget_tokens >= max_tokens bhejne par API 400 error deta hai!',
+        },
+      },
+      {
+        id: 'model-effort-rolling-cache',
+        title: {
+          en: '3. Effort Levels, Adaptive Thinking & Rolling Cache Checkpoints',
+          hinglish: '3. Effort Levels, Adaptive Thinking aur Rolling Cache Checkpoints',
+        },
+        explanation: {
+          en: 'Modern Claude models support configurable Effort levels (low, medium, high, max) and Adaptive Thinking—letting you dial reasoning compute up for hard planning or down for fast, cheap turns without swapping models. In multi-turn agent sessions, use layered/rolling cache breakpoints (e.g., one on static tools/system, and a moving breakpoint on the latest stable conversation turn) so long agent loops stay fast and affordable.',
+          hinglish:
+            'Latest Claude models mein Effort levels (low, medium, high, max) aur Adaptive Thinking se aap bina model change kiye reasoning depth aur cost control kar sakte hain. Lambe agent loops mein layered aur rolling cache breakpoints (ek static tools/system par, aur ek latest conversation turn par) lagane se har agle turn par heavy cache reuse milta hai.',
         },
       },
     ],

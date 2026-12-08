@@ -22,19 +22,19 @@ Currently loaded with **Claude Certified Developer – Foundations (`CCDV-F` v1.
 
 ---
 
-## CCDV-F Blueprint Coverage (72 Questions • 24 Flashcards)
+## CCDV-F Blueprint Coverage (84 Questions • 30 Flashcards)
 
 | # | Domain | Exam Weight | Practice Questions |
 |---|---|---:|---:|
-| 1 | Applications and Integration | 20% | 14 |
-| 2 | Agents and Workflows | 17% | 12 |
-| 3 | Prompt and Context Engineering | 15% | 11 |
-| 4 | Model Selection and Optimization | 12% | 9 |
-| 5 | Tools and MCP (Model Context Protocol) | 10% | 7 |
-| 6 | Eval, Testing, and Debugging | 10% | 7 |
-| 7 | Claude Code | 8% | 6 |
-| 8 | Security and Safety | 8% | 6 |
-| | **Total** | **100%** | **72** |
+| 1 | Applications and Integration | 20% | 16 |
+| 2 | Agents and Workflows | 17% | 14 |
+| 3 | Prompt and Context Engineering | 15% | 13 |
+| 4 | Model Selection and Optimization | 12% | 11 |
+| 5 | Tools and MCP (Model Context Protocol) | 10% | 8 |
+| 6 | Eval, Testing, and Debugging | 10% | 8 |
+| 7 | Claude Code | 8% | 7 |
+| 8 | Security and Safety | 8% | 7 |
+| | **Total** | **100%** | **84** |
 
 ---
 

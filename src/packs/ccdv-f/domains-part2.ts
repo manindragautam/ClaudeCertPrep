@@ -13,8 +13,9 @@ export const domainsPart2: Domain[] = [
         'Native tool calling (tool_use / tool_result), tool_choice modes, MCP architecture (Tools, Resources, Prompts), stdio vs Streamable HTTP transports, aur Python FastMCP servers.',
     },
     academyCourses: [
-      { label: 'Introduction to Model Context Protocol', url: 'https://academy.claude.com/courses' },
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
+      { label: 'Introduction to MCP', url: 'https://academy.claude.com/courses/introduction-to-model-context-protocol' },
+      { label: 'MCP: Advanced Topics', url: 'https://academy.claude.com/courses/model-context-protocol-advanced-topics' },
+      { label: 'Tool Use with Messages API', url: 'https://academy.claude.com/courses/tool-use-with-the-messages-api' },
     ],
     keySkills: [
       {
@@ -124,6 +125,28 @@ if __name__ == "__main__":
           hinglish: 'Exam Trap: stdio MCP server mein kabhi bhi print() se stdout par debug logs mat bhejo—stdout JSON-RPC messages ke liye reserved hota hai; logs hamesha stderr par bhejo!',
         },
       },
+      {
+        id: 'tools-strict-parallel-mcp-adv',
+        title: {
+          en: '3. Strict Tool Use, Parallel/Built-In Tools & MCP Advanced Topics',
+          hinglish: '3. Strict Tool Use, Parallel/Built-In Tools aur MCP Advanced Topics',
+        },
+        explanation: {
+          en: 'To eliminate invalid tool parameter types, enable Strict Tool Use (strict: true on tool definitions) so constrained decoding enforces your JSON schema. Reduce multi-step latency with Parallel Tool Calling (model emits multiple tool_use blocks in one turn; execute concurrently and return all tool_results together). On the MCP advanced side, know Sampling (an MCP server requesting an LLM completion via the client), Roots (client-declared filesystem/workspace boundaries), Progress/Log notifications, and Stateful vs. Stateless Streamable HTTP.',
+          hinglish:
+            'Tool arguments mein galat types rokne ke liye Strict Tool Use (strict: true) use karein. Latency kam karne ke liye Parallel Tool Calling mein ek hi turn ke saare tool_use blocks concurrently chalakar sabke tool_results ek user message mein wapas bhejein. MCP Advanced topics mein Sampling (server client se completion maangta hai), Roots (workspace boundaries), Progress notifications aur Stateful vs Stateless Streamable HTTP zaroor samjhein.',
+        },
+        keyPoints: [
+          {
+            en: 'Built-in Anthropic tools include web_search, web_fetch, code_execution (with Files API), text_editor, and computer_use.',
+            hinglish: 'Anthropic ke built-in tools: web_search, web_fetch, code_execution, text_editor aur computer_use.',
+          },
+          {
+            en: 'Capability selection: Built-in tools for standard sandbox/web -> Custom tools for app-specific functions -> Skills for reusable procedural workflows -> MCP servers for shared cross-app integrations.',
+            hinglish: 'Selection order: Standard tasks ke liye Built-in tools -> App functions ke liye Custom tools -> Workflows ke liye Skills -> Shared systems ke liye MCP servers.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -138,7 +161,8 @@ if __name__ == "__main__":
         'Golden datasets banana, code-based vs. model-graded vs. human evaluation, API/integration bugs ko model behavior bugs se alag karna, aur regression testing.',
     },
     academyCourses: [
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
+      { label: 'Introduction to Evals', url: 'https://academy.claude.com/courses/introduction-to-evals' },
+      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses/building-with-the-claude-api' },
     ],
     keySkills: [
       {
@@ -207,6 +231,18 @@ print(f"Pass rate: {passed}/{len(GOLDEN_SET)}")`,
           hinglish: 'Exam Trap: LLM-as-a-judge ko bina human baseline calibration ke blindly trust karna dangerous hai—bias pakadne ke liye human calibration zaroori hai.',
         },
       },
+      {
+        id: 'eval-ci-cd-taxonomy',
+        title: {
+          en: '3. Production CI/CD Evals & Official Failure-Mode Taxonomy',
+          hinglish: '3. Production CI/CD Evals aur Official Failure-Mode Taxonomy',
+        },
+        explanation: {
+          en: 'From Claude Academy’s Introduction to Evals: run fast PR smoke evals on every GitHub Actions PR (blocking regressions quickly), run the full comprehensive suite asynchronously via the Message Batches API, and run nightly sampling on live production traffic to catch real-world drift. Classify failures accurately: under-acting (missed tool call), context loss, format drift, hallucination, or refusal.',
+          hinglish:
+            'Claude Academy ke Introduction to Evals ke hisaab se 3 tiers chalayein: har GitHub PR par fast smoke eval, full suite Message Batches API par (50% sasta), aur nightly live-traffic sampling drift pakadne ke liye. Failure modes ko sahi naam dein: under-acting, context loss, format drift, hallucination ya refusal.',
+        },
+      },
     ],
   },
   {
@@ -221,7 +257,10 @@ print(f"Pass rate: {passed}/{len(GOLDEN_SET)}")`,
         'Claude Code CLI workflows, CLAUDE.md hierarchy, settings.json scopes, headless CI mode (-p), custom Skills, Subagents, Hooks aur .mcp.json configuration.',
     },
     academyCourses: [
-      { label: 'Claude Code 101 & In Action', url: 'https://academy.claude.com/courses' },
+      { label: 'Claude Code 101', url: 'https://academy.claude.com/courses/claude-code-101' },
+      { label: 'Claude Code in Action', url: 'https://academy.claude.com/courses/claude-code-in-action' },
+      { label: 'Introduction to Agent Skills', url: 'https://academy.claude.com/courses/introduction-to-agent-skills' },
+      { label: 'AI-Native SDLC Playbook', url: 'https://academy.claude.com/courses/ai-native-sdlc-playbook' },
     ],
     keySkills: [
       {
@@ -297,6 +336,18 @@ print(f"Pass rate: {passed}/{len(GOLDEN_SET)}")`,
           hinglish: 'Exam Trap: Team ke shared permissions/hooks `.claude/settings.json` mein jaate hain (Git committed), jabki personal overrides `.claude/settings.local.json` mein (gitignored)!',
         },
       },
+      {
+        id: 'claude-code-surfaces-skills',
+        title: {
+          en: '3. Surfaces, Permission Modes, Rewind & SKILL.md Progressive Disclosure',
+          hinglish: '3. Surfaces, Permission Modes, Rewind aur SKILL.md Progressive Disclosure',
+        },
+        explanation: {
+          en: 'Claude Code runs across terminal CLI, VS Code, JetBrains, Claude Desktop, web, mobile, and Remote Control. Master the Explore -> Plan -> Code -> Commit loop, permission modes (Manual, Accept Edits, Auto Mode, Plan Mode), and the Rewind menu to roll back misguided edits cleanly. Author Skills with SKILL.md YAML frontmatter (name, description, allowed-tools) so Claude loads only metadata upfront and reads full instructions/files progressively on demand; troubleshoot with `claude --debug`.',
+          hinglish:
+            'Claude Code terminal ke alawa VS Code, JetBrains, Desktop, web, mobile aur Remote Control par bhi chalta hai. Explore -> Plan -> Code -> Commit workflow, Plan Mode, aur galat edit wapas lene ke liye Rewind menu use karein. Skills ke SKILL.md mein YAML frontmatter (allowed-tools) aur progressive disclosure rakhein taaki context waste na ho, aur debugging ke liye `claude --debug` chalayein.',
+        },
+      },
     ],
   },
   {
@@ -311,7 +362,8 @@ print(f"Pass rate: {passed}/{len(GOLDEN_SET)}")`,
         'Direct aur indirect prompt injection se bachav, least-privilege tool/MCP design, secrets aur PII protection, aur refusals ko safely handle karna.',
     },
     academyCourses: [
-      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses' },
+      { label: 'Building with the Claude API', url: 'https://academy.claude.com/courses/building-with-the-claude-api' },
+      { label: 'AI-Native SDLC Playbook', url: 'https://academy.claude.com/courses/ai-native-sdlc-playbook' },
     ],
     keySkills: [
       {
@@ -367,6 +419,18 @@ def lookup_order(cursor, order_id: str):
         examTrap: {
           en: 'Exam Trap: Wrapping untrusted input in XML tags reduces injection risk, ONLY combining it with least-privilege tools and deterministic PreToolUse / human approval gates prevents unauthorized side effects.',
           hinglish: 'Exam Trap: Sirf XML tags lagana 100% guarantee nahi deta—real protection tab hoti hai jab saath mein least-privilege tools aur deterministic PreToolUse / human approval gate bhi ho!',
+        },
+      },
+      {
+        id: 'security-keys-workspaces',
+        title: {
+          en: '2. Workspace-Scoped vs. Admin Keys, Rotation & Environment Separation',
+          hinglish: '2. Workspace-Scoped vs. Admin Keys, Rotation aur Environment Separation',
+        },
+        explanation: {
+          en: 'Anthropic distinguishes Workspace-scoped API keys (for running inference in dev/staging/prod apps) from organization Admin keys (for managing workspaces, members, and billing). Never put an Admin key inside an application runtime, always separate dev/staging/prod keys across environments so a staging leak cannot exhaust production quotas, rotate keys regularly, and monitor anomalous spend spikes.',
+          hinglish:
+            'Anthropic mein Workspace-scoped API keys (dev/staging/prod inference ke liye) aur Admin keys (org/billing management ke liye) alag hoti hain. App runtime mein kabhi Admin key mat daalein, dev/staging/prod ke liye alag keys rakhein, regular rotation karein aur usage spikes monitor karein.',
         },
       },
     ],

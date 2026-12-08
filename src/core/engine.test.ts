@@ -11,8 +11,8 @@ describe('CCDV-F Certification Pack Integrity', () => {
     expect(sum).toBe(100)
   })
 
-  test('has 72 valid unique questions with Hinglish explanations', () => {
-    expect(ccdvFPack.questions).toHaveLength(72)
+  test('has 84 valid unique questions with Hinglish explanations', () => {
+    expect(ccdvFPack.questions).toHaveLength(84)
     const domainIds = new Set(ccdvFPack.domains.map((d) => d.id))
     const seenIds = new Set<string>()
 
@@ -25,8 +25,8 @@ describe('CCDV-F Certification Pack Integrity', () => {
     }
   })
 
-  test('has 24 valid unique flashcards with Hinglish backs', () => {
-    expect(ccdvFPack.flashcards).toHaveLength(24)
+  test('has 30 valid unique flashcards with Hinglish backs', () => {
+    expect(ccdvFPack.flashcards).toHaveLength(30)
     const domainIds = new Set(ccdvFPack.domains.map((d) => d.id))
     const seenIds = new Set<string>()
 

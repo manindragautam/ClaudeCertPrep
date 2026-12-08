@@ -7,6 +7,7 @@ import { questionsPart1 } from './questions-1'
 import { questionsPart2 } from './questions-2'
 import { questionsPart3 } from './questions-3'
 import { questionsPart4 } from './questions-4'
+import { questionsPart5 } from './questions-5'
 
 export const ccdvFPack: CertPack = {
   meta: ccdvFMeta,
@@ -16,6 +17,7 @@ export const ccdvFPack: CertPack = {
     ...questionsPart2,
     ...questionsPart3,
     ...questionsPart4,
+    ...questionsPart5,
   ],
   flashcards: ccdvFFlashcards,
 }

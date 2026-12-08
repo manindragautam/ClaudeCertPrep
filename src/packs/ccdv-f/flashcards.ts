@@ -364,4 +364,88 @@ export const ccdvFFlashcards: Flashcard[] = [
       hinglish: 'Model ke generated code ya SQL ko hamesha untrusted input maankar validate/sandbox karein.',
     },
   },
+  {
+    id: 'fc-25',
+    domainId: 'apps-integration',
+    front: 'When should you use the Files API vs. sending base64 payloads inline every turn?',
+    back: {
+      en: 'Use the Files API when reusing large PDFs/CSVs across multiple turns or with the code_execution tool—upload once to get a file_id and avoid repeated payload uploads.',
+      hinglish:
+        'Jab badi PDFs/CSVs multiple turns ya code_execution mein baar-baar chahiye hon, tab Files API se ek baar upload karke file_id reuse karein.',
+    },
+    examTip: {
+      en: 'Choose Bedrock/Vertex AI for cloud IAM/VPC residency, or 1P API for earliest access to newest features.',
+      hinglish: 'AWS/GCP IAM/VPC compliance ho toh Bedrock/Vertex AI; newest features ke liye 1P API.',
+    },
+  },
+  {
+    id: 'fc-26',
+    domainId: 'agents-workflows',
+    front: 'How do you handle Parallel Tool Calling (multiple tool_use blocks in one assistant turn)?',
+    back: {
+      en: 'Execute all emitted tool_use blocks (ideally concurrently with asyncio.gather) and send ALL matching tool_result blocks back inside a single user message.',
+      hinglish:
+        'Ek turn mein aaye saare tool_use blocks ko concurrently run karke sabke matching tool_result blocks ek hi user message mein wapas bhejein.',
+    },
+    examTip: {
+      en: 'Missing even one tool_use_id in the immediately following user message triggers HTTP 400.',
+      hinglish: 'Ek bhi tool_use_id miss hua toh agle turn par HTTP 400 error aayega.',
+    },
+  },
+  {
+    id: 'fc-27',
+    domainId: 'prompt-context',
+    front: 'Full-context prompting vs. Hybrid RAG: When do you pick each?',
+    back: {
+      en: 'Use Full-context + Prompt Caching when the corpus fits easily in context and updates infrequently. Use Hybrid RAG (BM25 + vector embeddings) for huge, fast-changing corpora or exact error-code lookup.',
+      hinglish:
+        'Chhote stable corpus ke liye Full-context + Prompt Caching best hai; lakho live docs ya exact error codes ke liye Hybrid RAG (BM25 + vector) use karein.',
+    },
+    examTip: {
+      en: 'Never build complex chunking/vector pipelines for a single 35-page manual!',
+      hinglish: 'Ek 35-page handbook ke liye heavy vector RAG banana over-engineering hai.',
+    },
+  },
+  {
+    id: 'fc-28',
+    domainId: 'model-selection',
+    front: 'What are Rolling / Layered Cache Breakpoints and Effort Levels?',
+    back: {
+      en: 'Layered/rolling breakpoints keep static tools/system cached while moving a checkpoint at the end of the latest conversation turn. Effort levels (low/medium/high) let you scale reasoning compute per turn without changing model IDs.',
+      hinglish:
+        'Rolling breakpoints static prefix ke saath latest conversation turn ko cache karte hain; Effort levels (low/medium/high) bina model badle reasoning compute adjust karte hain.',
+    },
+    examTip: {
+      en: 'Up to 4 cache_control breakpoints are allowed per Messages API request.',
+      hinglish: 'Ek request mein maximum 4 cache_control breakpoints allowed hote hain.',
+    },
+  },
+  {
+    id: 'fc-29',
+    domainId: 'tools-mcp',
+    front: 'In MCP Advanced Topics, what do Sampling and Roots mean?',
+    back: {
+      en: 'Sampling allows an MCP server to request an LLM completion safely via the host client. Roots let the client declare allowed filesystem/workspace URI boundaries to the server.',
+      hinglish:
+        'MCP Sampling mein server client ke through LLM completion maangta hai; Roots mein client server ko allowed workspace directories batata hai.',
+    },
+    examTip: {
+      en: 'Use strict: true on tool definitions to guarantee parameter schema compliance via constrained decoding.',
+      hinglish: 'Tool params mein strict schema adherence ke liye strict: true use karein.',
+    },
+  },
+  {
+    id: 'fc-30',
+    domainId: 'eval-debugging',
+    front: 'How do the 3 CI/CD Evaluation Tiers work in production?',
+    back: {
+      en: '1) Fast PR smoke evals on GitHub Actions, 2) Full golden regression suite via Message Batches API (50% off), 3) Nightly sampling of live production traffic to catch drift.',
+      hinglish:
+        '1) GitHub PR par fast smoke eval, 2) Full suite Message Batches API par (50% sasta), 3) Live drift pakadne ke liye nightly traffic sampling.',
+    },
+    examTip: {
+      en: 'Know the Exam Guide failure modes: under-acting, context loss, format drift, hallucination, and refusal.',
+      hinglish: 'Exam failure modes yaad rakhein: under-acting, context loss, format drift, hallucination, refusal.',
+    },
+  },
 ]
